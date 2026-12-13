@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="provebutikk/dist/kart.css" />
   <link rel="icon" type="image/png" href="assets/images/branding/9.png" />
   <link rel="apple-touch-icon" href="assets/images/branding/9.png" />
 </head>
@@ -168,7 +169,8 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script>
+  <script type="module">
+    import { drawZones } from "./provebutikk/dist/soner.js";
     (function () {
       // Same centre and zones as DELIVERY_BASE / DELIVERY_ZONES in apps-script/BokkaIntake.gs.
       var BASE = [58.95927700958366, 5.7170834085190885];
@@ -186,14 +188,7 @@
       }).addTo(map);
       map.fitBounds(L.latLng(BASE).toBounds(OUTER_KM * 2000 + 400));
 
-      // Outermost first so the inner zones are drawn on top.
-      ZONES.slice().reverse().forEach(function (z) {
-        L.circle(BASE, { radius: z.km * 1000, color: z.color, weight: 2.5, fillColor: z.fill, fillOpacity: 0.3, interactive: false }).addTo(map);
-        L.tooltip({ permanent: true, direction: "center", className: "zone-label" })
-          .setLatLng([BASE[0] + (z.km * 1000 - 110) / 111320, BASE[1]])
-          .setContent(String(z.km).replace(".", ",") + " km")
-          .addTo(map);
-      });
+      const highlight = drawZones(L, map, BASE);
 
       var result = document.getElementById("lev-result");
       var you;
@@ -202,6 +197,7 @@
         // Nearest 10 m – the same rounding the order form uses, so the shown distance and zone agree.
         var m = Math.round(map.distance(BASE, latlng) / 10) * 10;
         var zone = ZONES.filter(function (z) { return m <= z.km * 1000; })[0];
+        highlight(ZONES.indexOf(zone));
         var dist = m < 1000 ? m + " m" : String(m / 1000).replace(".", ",") + " km";
         result.textContent = zone
           ? dist + " unna – " + zone.name.toLowerCase() + ", " + zone.price + "."

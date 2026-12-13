@@ -22,13 +22,14 @@ const plusIcon='<span class="peek" aria-hidden="true"><svg viewBox="0 0 24 24" s
 const badge=p=>`<img src="assets/brand/${p.icon}" alt="" aria-hidden="true">`;
 
 function visual(p,m=null,showFilm=false){
+  if(m?.inside&&p.inside)m=p.inside;
   const source=m?.photo||p.photo,alt=esc(m?.alt||p.alt);
   const img=source?'assets/images/produkter/'+source:'';
   if(showFilm&&m?.video)return `<div class="visual"><video controls playsinline preload="metadata" poster="${img}" src="assets/images/produkter/${m.video}" aria-label="${alt}"></video></div>`;
   if(!source&&p.character)return `<span class="visual cinna"><span class="medal"><img src="assets/brand/bobler.png" alt="${alt}"></span></span>`;
   if(!source&&p.pattern)return `<span class="visual packshot drawing ${p.pattern}"><img src="assets/brand/${p.icon}" alt="${alt}"></span>`;
   const cloth=m?.photo?m.cloth:p.cloth;
-  return `<span class="visual${img&&cloth?' packshot '+cloth:''}"><img style="object-position:${m?.focus||p.focus}" class="${img?'':'fallback'}" src="${img||'assets/brand/'+p.icon}" alt="${alt}" data-fallback="${p.icon}"></span>`;
+  return `<span class="visual${img&&cloth?' packshot '+cloth:''}"><img style="object-position:${m?.focus||p.focus||'50% 50%'}" class="${img?'':'fallback'}" src="${img||'assets/brand/'+p.icon}" alt="${alt}" data-fallback="${p.icon}"></span>`;
 }
 document.addEventListener('error',e=>{
   const img=e.target;
@@ -39,7 +40,7 @@ document.addEventListener('error',e=>{
 },true);
 
 function qty(p){
-  const unit=p.name.endsWith('brød')?'ett':'én';
+  const unit=p.name.includes('brød')?'ett':'én';
   return `<div class="qty" data-qty="${p.id}" role="group" aria-label="Antall ${p.name.toLowerCase()}">${button('less','−','less',`aria-label="Ta bort ${unit} ${p.name.toLowerCase()}"`)}<output aria-label="Antall">0</output>${button('add','+','add',`aria-label="Legg til ${unit} ${p.name.toLowerCase()}"`)}</div>`;
 }
 function menu(){
@@ -172,7 +173,9 @@ function closePanel(){
   if(url.searchParams.has('bakst')){url.searchParams.delete('bakst');history.replaceState(null,'',url);}
 }
 function detail(p,m){
-  panel('detail',p.name,`${visual(p,m,true)}
+  const switcher=p.inside?`<div class="filters switcher" role="group" aria-label="Velg bilde">
+     ${['Utside','Inni'].map((name,i)=>button('picture',name,'filter',`data-id="${p.id}" data-value="${i}" aria-pressed="${i===Number(!!m?.inside)}"`)).join('')}</div>`:'';
+  panel('detail',p.name,`<div id="product-photo">${visual(p,m,true)}</div>${switcher}
     <div class="between"><strong>${money(p.price)} per stk.${p.draft?' · prisforslag':''}</strong><span class="tiny">Minst ${p.notice} t i forveien</span></div>
     <p>${p.text}</p>
     ${p.pair?`<p class="tiny">To for ${money(2*p.price-rules.discountPerPair)}. ${items.filter(i=>i.pair).length>1?'Du kan også blande varer som har parrabatt.':''}</p>`:''}
@@ -209,7 +212,7 @@ function zones(){
  return `<div class="soft"><b>Levering i nabolaget</b>
   ${rules.zones.map(z=>`<div class="sum"><span>${z.name} · ${z.distance}</span><b>${money(fee(z,total(state.cart).amount))}</b></div>`).join('')}
   <p class="tiny">Gul sone er gratis fra ${rules.zones[1].freeFrom} kr. Bor du mer enn 1,5 km unna, kan du hente hos oss.</p>
-  <a href="https://bokkabageri.no/levering.html" class="textbtn" target="_blank" rel="noreferrer">Se kartet i en ny fane</a></div>`;
+  <a href="levering.html" class="textbtn" target="_blank" rel="noreferrer">Se kartet i en ny fane</a></div>`;
 }
 function dates(){
  const now=new Date(),days=available(state.cart,state.method,now),week=nextWeekend(days,now),free=week.filter(d=>days.includes(d));
@@ -348,6 +351,13 @@ document.addEventListener('click',e=>{
     case 'example':
       for(let i=0;i<3;i++)addRequest({...formState(),cart:{kanelbolle:2}});
       plan();break;
+    case 'picture':{
+      const p=find(el.dataset.id);
+      $('#product-photo').innerHTML=visual(p,value==='1'?p.inside:null);
+      all('.switcher button').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+      $('#feedback').textContent=value==='1'?p.inside.alt:p.alt;
+      break;
+    }
     case 'detail':detail(find(el.dataset.id),moments[el.dataset.moment]);break;
     case 'add':case 'less':modify(el.closest('[data-qty]').dataset.qty,act==='add'?1:-1,el);break;
     case 'close':closePanel();break;

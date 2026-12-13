@@ -1,3 +1,4 @@
+import {rings,zoneIndex,distanceLabel,rim,origin,drawZones} from '../dist/soner.js';
 import {readFileSync, existsSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -76,8 +77,8 @@ test('tre kunder gir seks boller, separat fra datofestet bakst',()=>{
  assert.deepEqual(list.map(v=>[v.day,v.cart.kanelbolle]),[['2026-12-20',2],['flex',6]]);
 });
 test('produktbilder med vektorbakgrunn har en alfakanal',()=>{
- const cutouts=products.filter(p=>p.cloth);
- assert.ok(cutouts.length>=2);
+ const cutouts=menuItems().flatMap(p=>p.inside?[p,p.inside]:[p]);
+ assert.equal(cutouts.length,10);
  for(const product of cutouts){
    const file=readFileSync(new URL('../dist/assets/images/produkter/'+product.photo,import.meta.url));
    assert.equal(file.toString('ascii',8,16),'WEBPVP8X');
@@ -98,10 +99,10 @@ test('lokale bilder, skrifter og vektorbakgrunner finnes i prøvebutikken',()=>{
  for(const path of paths)assert.ok(existsSync(new URL('../dist/'+path,import.meta.url)),path);
 });
 
-test('startsiden viser seks varer, fordelt på brød og søtt',()=>{
- assert.equal(menuItems().length,6);
- assert.deepEqual(menuItems('brod').map(p=>p.id),['surdeigsbrod','valnottbrod','ciabatta']);
- assert.deepEqual(menuItems('sott').map(p=>p.id),['biscoff','kanelbolle','sjokoladecookie']);
+test('startsiden viser ni varer, fordelt på brød og søtt',()=>{
+ assert.equal(menuItems().length,9);
+ assert.deepEqual(menuItems('brod').map(p=>p.id),['surdeigsbrod','valnottbrod','ciabatta','bokkabrod','baguette','fougasse']);
+ assert.deepEqual(menuItems('sott').map(p=>p.id),['kanelbolle','biscoff','brioche']);
  assert.equal(new Set(products.map(p=>p.field)).size,products.length);
  for(const p of products){
    assert.ok(rules.batches[p.group]>0);
@@ -110,7 +111,7 @@ test('startsiden viser seks varer, fordelt på brød og søtt',()=>{
  }
 });
 test('de nye varene virker sammen i vogna, med lengste varsel og riktig rabatt',()=>{
- const cart={valnottbrod:1,ciabatta:2,sjokoladecookie:1,biscoff:1};
+ const cart={valnottbrod:1,ciabatta:2,kanelbolle:1,biscoff:1};
  assert.equal(total(cart).units,5);
  assert.equal(total(cart).notice,72);
  assert.equal(total(cart).discount,5);
@@ -123,7 +124,7 @@ test('de nye varene virker sammen i vogna, med lengste varsel og riktig rabatt',
 test('velg utvalg kan vise skjulte varer uten å miste innholdet i vogna',()=>{
  const initial=menuItems().map(p=>p.id);
  try{
-   assert.equal(products.length-initial.length,5);
+   assert.equal(products.length-initial.length,3);
    assert.ok(setSelection([]));
    assert.ok(setSelection(['ukjent']));
    assert.match(setSelection(['baguette'],{ciabatta:1}),/vogna/);
@@ -144,4 +145,46 @@ test('kanelboller med og uten vaniljekrem deler deig og kapasitet',()=>{
    assert.match(validate({...pending,cart:{kanelbolle:7,vaniljebolle:6}},now),/plass/);
    assert.equal(total({kanelbolle:1,vaniljebolle:1}).amount,65);
  }finally{setSelection(initial)}
+});
+
+test('ciabatta har egne bilder av skorpe og krumme til samme vare',()=>{
+ const c=menuItems().find(p=>p.id==='ciabatta');
+ assert.ok(c.inside.photo&&c.inside.alt);
+ assert.notEqual(c.inside.photo,c.photo);
+ assert.equal(c.inside.cloth,c.cloth);
+ assert.equal(total({ciabatta:1}).units,1);
+});
+test('kartet bevarer alle sonegrenser og avrunding til nærmeste ti meter',()=>{
+ assert.deepEqual(rings.map(z=>z.radius),[500,1000,1500]);
+ assert.deepEqual([0,500,504,505,1000,1004.9,1005,1500,1505,NaN,-2].map(zoneIndex),[0,0,0,1,1,1,2,2,-1,-1,-1]);
+ assert.equal(distanceLabel(1500),'1,5 km');
+ assert.equal(distanceLabel(504),'500 m');
+ assert.equal(new Set(rings.map(z=>z.dash)).size,3);
+});
+test('alle kartpunkter og avstandsmerker ligger på riktig radius i Stavanger',()=>{
+ const rad=Math.PI/180, a=origin[0]*rad;
+ for(const z of rings)for(const angle of [0,45,90,180,270,z.bearing]){
+   const [b,lng]=rim(origin,z.radius,angle).map(v=>v*rad);
+   const distance=6371000*Math.acos(Math.sin(a)*Math.sin(b)+Math.cos(a)*Math.cos(b)*Math.cos(lng-origin[1]*rad));
+   assert.ok(Math.abs(distance-z.radius)<.001);
+ }
+});
+test('tre separate fargefelt, hvite kanter og markering av valgt sone',()=>{
+ const lines=[],areas=[],labels=[];
+ const L={circle(_base,style){const line={style,addTo(){lines.push(this);return this},setStyle(update){Object.assign(this.style,update)}};return line},
+   polygon(shape){return {addTo(){areas.push(shape.length)}}},tooltip(){return {setLatLng(){return this},setContent(label){labels.push(label);return this},addTo(){return this}}}};
+ const set=drawZones(L,{});
+ assert.deepEqual(areas,[1,2,2]);
+ assert.deepEqual(labels,['500 m','1 km','1,5 km']);
+ assert.equal(lines.length,6);
+ for(let i=0;i<6;i+=2)assert.ok(lines[i].style.weight>lines[i+1].style.weight);
+ set(1);assert.ok(lines[3].style.weight>rings[1].width);
+ set(-1);assert.equal(lines[3].style.weight,rings[1].width);
+});
+test('alle kartlenkene bruker kartet i prøvebutikken',()=>{
+ for(const f of ['index.html','butikk.js']){
+   const content=readFileSync(new URL('../dist/'+f,import.meta.url),'utf8');
+   assert.ok(content.includes('href="levering.html"'));
+   assert.ok(!content.includes('bokkabageri.no/levering.html'));
+ }
 });

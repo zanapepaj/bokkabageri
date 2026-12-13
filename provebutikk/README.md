@@ -6,7 +6,7 @@ Denne utgaven kan testes uten kundedata. Bruk knappen «Fyll inn testdata». Pr�
 
 Åpne «Se bakeplanen», velg «Velg utvalg», huk av varene du ønsker og trykk «Vis menyen». Valget gjelder bare denne fanen og forsvinner ved ny innlasting. Ta en vare ut av vogna før du skjuler den. Ønsker som allerede er lagt i bakeplanen, blir stående. «Alt», «Brød» og «Søtt» endrer bare hva som vises i butikken.
 
-Valnøttbrød, ciabatta og sjokoladecookie har prisforslag på 85, 35 og 30 kroner. Sjokoladecookien er foreslått med samme parrabatt som Biscoff-cookien. Fem andre varer kan hentes fram fra den gamle menyen med de tidligere prisene. Bare de tre nye forslagene har merkelappen «forslag». Alle bakefrister og mengder er eksempler. Kontroller ingredienser, allergener, priser og kapasitet før salg.
+Menyen viser ni varer med bilder. Valnøttbrød, ciabatta og brioche har prisforslag på 85, 35 og 75 kroner. Sjokoladecookie, pistasjsnurr og vaniljebolle kan vises fra bakeplanen. Bakefrister og mengder er eksempler. Kontroller ingredienser, allergener, priser og kapasitet før salg.
 
 I `dist/meny.js` angir feltet `enabled` om varen vises fra start. Produkter med identisk `group` deler kapasitet. For nye varer med egen deig må du også legge til gruppen i `rules.batches`. Bytt ut illustrasjonen med et bilde ved å angi `photo`, `alt`, `focus` og eventuelt `cloth`. Legg inn en kontrollert ingrediensliste og allergener før en vare kan settes i salg.
 
@@ -22,13 +22,17 @@ Bruk `provebutikk` som arbeidsmappe. Start for eksempel `python3 -m http.server 
 
 ## Produktbilder
 
-Bildene av brødet og cookien er KI-bearbeidet fra bakeriets egne bilder. Begge har gjennomsiktig bakgrunn. Originalfilene ligger utenfor prosjektet. Kontroller likheten med baksten før eventuell bruk i salg.
+Ti KI-bearbeidede produktbilder basert på bakeriets egne fotografier ligger i menyen. Originalene er holdt utenfor prosjektet. Kontroller farger og konturer, særlig ved kanter som måtte fylles ut. Den andre siden av ciabattaen vises via feltet `inside` i `dist/meny.js`.
 
 Velg `cloth` i menyen for å plassere frilagte bilder på en rutete vektorbakgrunn. Bruk `salvie` for grønt eller `fersken` for rosa. Bakgrunnene kan redigeres i `dist/assets/brand/`. Utelat feltet ved vanlige fotografier.
 
 ## Fra Instagram
 
-Bruk originalbilder fra bakeriet. Legg et bilde i `dist/assets/images/produkter/` og oppgi filnavn og alternativ tekst i menyen. Bytt kanelbollens photo fra null til filnavnet når bildet er klart. Legg eventuelt til et godkjent innlegg i moments med product, photo, alt, caption og postUrl. En lokal MP4 i samme mappe kan angis i video-feltet. Originalinnlegg åpnes separat. Et nettsted som bruker disse filene kan lenke rett til varen med `?bakst=surdeigsbrod`, `?bakst=biscoff` eller `?bakst=kanelbolle`. En ukjent vare endrer ikke vogna. Dagens eksempler er lokale bakebilder uten bekreftede innlegg.
+Bruk originalbilder fra bakeriet. Legg et bilde i `dist/assets/images/produkter/` og oppgi filnavn og alternativ tekst i menyen. Legg eventuelt til et godkjent innlegg i moments med product, photo, alt, caption og postUrl. En lokal MP4 i samme mappe kan angis i video-feltet. Originalinnlegg åpnes separat. Et nettsted som bruker disse filene kan lenke rett til varen med `?bakst=surdeigsbrod`, `?bakst=biscoff` eller `?bakst=kanelbolle`. En ukjent vare endrer ikke vogna. Dagens eksempler er lokale bakebilder uten bekreftede innlegg.
+
+## Leveringskart
+
+Åpne `dist/levering.html` via webserveren. Sonegrensene er 500, 1 000 og 1 500 meter fra det samme utgangspunktet som på dagens kart. Kartet bruker Leaflet og OpenStreetMap. Soneskissen og prisene vises også når kartbiblioteket ikke lastes. `dist/soner.js` beregner avstander til nærmeste 10 meter og tegner grensen for hvert fargefelt. `dist/kart.js` bruker priser fra menyen og ber bare om posisjon ved knappetrykk.
 
 ## Før reelle bestillinger
 
