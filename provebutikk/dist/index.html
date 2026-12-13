@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7ec">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Bokka Bageri · Bakst på bestilling ved Bokkaskogen</title>
+  <meta name="description" content="Fyll Bokka-vogna med surdeigsbrød, kanelboller og cookies. Ønsk deg en dag eller bli med på neste bakst.">
+  <link rel="icon" href="assets/brand/bokka-0.svg">
+  <link rel="stylesheet" href="bokka.css">
+  <script type="module" src="butikk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#bakst">Hopp til baksten</a>
+  <div class="notice"><div class="wrap"><span>Prøvebutikk · Ingenting sendes</span><button data-act="plan">Se bakeplanen</button></div></div>
+  <header class="wrap" id="topp">
+    <a class="brand" href="#topp" aria-label="Bokka Bageri, til toppen"><span class="logo"><img src="assets/brand/logo.webp" alt=""></span>Bokka Bageri</a>
+    <nav aria-label="Hovedmeny">
+      <a href="#bakst">Baksten</a><a href="#slik">Slik fungerer det</a><a href="#om">Om oss</a>
+    </nav>
+    <div class="headtools">
+      <a class="instagram" href="https://www.instagram.com/bokkabageri/" target="_blank" rel="noopener noreferrer" aria-label="@bokkabageri på Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle fill="currentColor" stroke="none" cx="17.6" cy="6.7" r="1.25"/></svg></a>
+      <button class="basket" data-act="cart"><span class="wagon" aria-hidden="true"></span><span class="basket-name">Vogna</span><span class="count" data-count>0</span></button>
+      <button aria-label="Meny" aria-expanded="false" aria-controls="mobileNav" class="hamb" data-act="menu"><span></span><span></span></button>
+    </div>
+    <div id="mobileNav" hidden><a href="#bakst">Baksten</a><a href="#slik">Slik fungerer det</a><a href="#glimt">Fra kjøkkenet</a><a href="#om">Om oss</a><a href="https://www.instagram.com/bokkabageri/" target="_blank" rel="noopener noreferrer">@bokkabageri</a></div>
+  </header>
+  <main>
+    <section id="bakst" class="wrap front" aria-labelledby="title">
+      <div class="intro">
+        <div class="script eyebrow">Bakt ved Bokkaskogen</div>
+        <h1 id="title">Hva har du <em>lyst på?</em></h1>
+        <p>Vi baker på bestilling. Velg en dag som passer, eller bli med på neste bakst.</p>
+      </div>
+      <p id="news" hidden role="status"></p>
+      <div class="filters" id="filters" role="group" aria-label="Vis bakst"></div>
+      <div class="catalog" id="catalog"></div>
+      <noscript>Du må slå på JavaScript for å prøve vogna.</noscript>
+      <div class="pair"><img src="assets/brand/bokka-3.svg" alt=""><img src="assets/brand/bokka-2.svg" alt=""><span id="deal"></span></div>
+    </section>
+    <section id="slik">
+      <div class="wrap">
+        <div class="story-title"><h2>Fra oss til deg</h2><button class="textbtn" data-act="zones">Hvor leverer vi?</button></div>
+        <div class="steps">
+          <article><span class="wagon" aria-hidden="true"></span><h3>Fyll vogna</h3><p>Velg det som frister. Trykk på bildet for å se ingredienser og allergener.</p></article>
+          <article><img src="assets/brand/bokka-1.svg" alt=""><h3>Ønsk deg en dag</h3><p>Til helgen, på en hverdag eller neste gang vi lager samme deig. Du velger selv.</p></article>
+          <article><img src="assets/brand/bokka-0.svg" alt=""><h3>Vent på svar</h3><p>Vi bekrefter på SMS når vi har plass. Du betaler med Vipps ved henting eller levering.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap kitchen" id="glimt">
+      <div class="story-title"><h2>Fra kjøkkenet</h2><a class="textbtn" href="https://www.instagram.com/bokkabageri/" target="_blank" rel="noopener noreferrer">@bokkabageri</a></div>
+      <div id="moments"></div>
+    </section>
+    <section id="om" class="wrap us">
+      <img src="assets/brand/familien.webp" alt="De små bakerne triller brødvogna gjennom Bokkaskogen" loading="lazy">
+      <div><div class="script">Historien vår</div><h2>Tre små bakere og en brødvogn</h2>
+      <p>Bokka Bageri er familieprosjektet vårt ved Bokkaskogen i Stavanger. Barna er med og baker, og noen dager triller vi rundt i gatene med fersk bakst til naboene.</p>
+      <p>Vi baker i små porsjoner når vi har tid. Når flere ønsker seg det samme, kan vi lage en hel deig sammen.</p>
+      <button class="textbtn" data-act="starters">Møt Bokka-boblene</button></div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <div><strong>Bokka Bageri</strong><span>Ved Bokkaskogen, Stavanger</span></div>
+    <a href="https://bokkabageri.no/interesse.html" rel="noopener noreferrer" target="_blank">Meld interesse</a>
+    <a href="https://bokkabageri.no/levering.html" rel="noopener noreferrer" target="_blank">Leveringskart</a>
+    <a href="https://bokkabageri.no/vilkar.html" rel="noopener noreferrer" target="_blank">Vilkår og personvern</a>
+    <button data-act="plan">Bakeplan for demoen</button>
+    <small>HOBBYBY AS · Org.nr. 924 394 250 · Lenker til dagens nettside åpnes i en ny fane.</small>
+  </div></footer>
+  <div id="dock" hidden>
+    <button class="take" data-act="cart">
+      <span class="wagon" aria-hidden="true"></span><span>Se vogna <small id="units"></small></span><strong id="amount"></strong>
+    </button>
+  </div>
+  <div class="sr" role="status" id="live"></div>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="bar"><button id="previous" class="textbtn" data-act="back" hidden>Tilbake</button><h2 id="sheetTitle"></h2><button class="close" aria-label="Lukk" data-act="close">×</button></div>
+    <div class="inside" id="view"></div>
+  </dialog>
+</body>
+</html>

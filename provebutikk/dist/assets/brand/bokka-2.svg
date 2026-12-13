@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" stroke="#493229" stroke-width="2.3" stroke-linecap="round" viewBox="0.65 9.5 62.7 47" aria-hidden="true" focusable="false">
+              <circle cx="42" cy="25" r="13" fill="#ffe1a4"/>
+              <g stroke="none" fill="#483028">
+                <circle cx="39" cy="19" r="1.8"/><circle cx="47" cy="18" r="1.6"/><circle cx="50" cy="27" r="1.8"/>
+              </g>
+              <circle cx="26" cy="39" r="16" fill="#e8ad52"/>
+              <g stroke="none" fill="#483028">
+                <rect x="16" y="26.5" width="3.6" height="3" rx="0.8" transform="rotate(-15 18 28)"/>
+                <rect x="29.5" y="25.5" width="3.6" height="3" rx="0.8" transform="rotate(20 31 27)"/>
+                <rect x="36" y="44.5" width="3.6" height="3" rx="0.8" transform="rotate(-25 38 46)"/>
+                <rect x="15.5" y="47" width="3.6" height="3" rx="0.8" transform="rotate(30 17 48.5)"/>
+                <rect x="25.5" y="49.5" width="3.6" height="3" rx="0.8"/>
+              </g>
+              <circle stroke="none" fill="#493229" cx="21" cy="39" r="1.6"/><circle stroke="none" fill="#493229" cx="31" cy="39" r="1.6"/>
+              <path fill="none" stroke-width="1.6" d="M23.5 43c1.6 1.4 3.4 1.4 5 0"/>
+              <circle fill="#dd8964" stroke="none" cx="17.5" cy="42" r="1.9"/><circle fill="#dd8964" stroke="none" cx="34.5" cy="42" r="1.9"/>
+            </svg>
