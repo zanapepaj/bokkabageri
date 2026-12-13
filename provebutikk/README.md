@@ -6,7 +6,7 @@ Denne utgaven kan testes uten kundedata. Bruk knappen «Fyll inn testdata». Pr�
 
 Åpne «Se bakeplanen», velg «Velg utvalg», huk av varene du ønsker og trykk «Vis menyen». Valget gjelder bare denne fanen og forsvinner ved ny innlasting. Ta en vare ut av vogna før du skjuler den. Ønsker som allerede er lagt i bakeplanen, blir stående. «Alt», «Brød» og «Søtt» endrer bare hva som vises i butikken.
 
-Menyen viser ni varer med bilder. Valnøttbrød, ciabatta og brioche har prisforslag på 85, 35 og 75 kroner. Sjokoladecookie, pistasjsnurr og vaniljebolle kan vises fra bakeplanen. Bakefrister og mengder er eksempler. Kontroller ingredienser, allergener, priser og kapasitet før salg.
+Menyen viser ni varer med bilder. Bokkabrød koster 55 kr, valnøttbrød 60 kr og surdeigsbrød 50 kr. Ciabatta koster 12 kr per stykk eller 100 kr for ti. Brioche har prisforslag på 75 kr. Sjokoladecookie, pistasjsnurr og vaniljebolle kan vises fra bakeplanen. Bakefrister og mengder er eksempler. Kontroller ingredienser, allergener, priser og kapasitet før salg.
 
 I `dist/meny.js` angir feltet `enabled` om varen vises fra start. Produkter med identisk `group` deler kapasitet. For nye varer med egen deig må du også legge til gruppen i `rules.batches`. Bytt ut illustrasjonen med et bilde ved å angi `photo`, `alt`, `focus` og eventuelt `cloth`. Legg inn en kontrollert ingrediensliste og allergener før en vare kan settes i salg.
 
@@ -50,6 +50,6 @@ Bruk en privat kopi av BokkaIntake.gs og et eget testark. Innfør en separat bes
 | fornavn, mobil, epost, adresse | Kun nødvendig kontaktinfo. E-post valgfri og adresse kun ved levering |
 | antall_klassisk_surdeigsbrod, antall_kanelbolle, antall_biscoff_cookies | Ikke-negative heltall. Bruk feltet field på produktet |
 
-Svar ved mottak kan være `{"ok":true,"request_id":"…","status":"pending","amount":115,"delivery_fee":null}`. Ved avslag brukes `{"ok":false,"code":"unavailable","alternatives":[]}`. Behold innholdet i vogna ved feil. Nettleseren skal bare vise mottatt etter et gyldig svar. Ikke send til gammel reserveinngang.
+Svar ved mottak kan være `{"ok":true,"request_id":"…","status":"pending","amount":110,"delivery_fee":null}`. Ved avslag brukes `{"ok":false,"code":"unavailable","alternatives":[]}`. Behold innholdet i vogna ved feil. Nettleseren skal bare vise mottatt etter et gyldig svar. Ikke send til gammel reserveinngang.
 
 Serveren må kontrollere aktiv meny, antall, dato, rabatter, sone og kapasitet. Skill ubehandlede ønsker fra bekreftet bakst. Samle fleksible ønsker per deig i et privat ark og gi bare bakeren innsyn. Sørg for at duplikater får samme svar og at godkjenning sjekker og reserverer kapasitet under samme lås. En ny dato må avtales med kunden. Test to konkurrerende ønsker om siste plass, avbestilling og gjenåpnet kapasitet før bytte av forside. Hold alle nøkler og kundeopplysninger utenfor offentlig kode.

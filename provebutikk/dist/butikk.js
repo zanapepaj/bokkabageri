@@ -39,6 +39,9 @@ document.addEventListener('error',e=>{
   img.alt='Illustrasjon av baksten';img.classList.add('fallback');
 },true);
 
+function bundleButton(p){
+  return p.bundle?button('bundle',p.bundle.size+' for '+money(p.bundle.price),'bundle',`data-id="${p.id}" aria-label="Velg ${p.bundle.size} ciabatta for ${money(p.bundle.price)}"`):'';
+}
 function qty(p){
   const unit=p.name.includes('brød')?'ett':'én';
   return `<div class="qty" data-qty="${p.id}" role="group" aria-label="Antall ${p.name.toLowerCase()}">${button('less','−','less',`aria-label="Ta bort ${unit} ${p.name.toLowerCase()}"`)}<output aria-label="Antall">0</output>${button('add','+','add',`aria-label="Legg til ${unit} ${p.name.toLowerCase()}"`)}</div>`;
@@ -54,7 +57,8 @@ function menu(){
   $('#news').hidden=true;
   $('#catalog').innerHTML=ordered.map((p,i)=>`<article class="product ${ordered.length%2 && i===ordered.length-1?'single':''}" data-slug="${p.id}">
    ${button('detail',visual(p)+plusIcon,'photo',`data-id="${p.id}" aria-label="Se ${p.name.toLowerCase()}, ingredienser og allergener"`)}
-   <div class="copy"><h3>${button('detail',p.name,'',`data-id="${p.id}"`)}</h3><p>${p.short}</p>
+   ${p.inside?button('flip','Se innsiden','flip',`data-id="${p.id}" aria-pressed="false"`):''}
+   <div class="copy"><h3>${button('detail',p.name,'',`data-id="${p.id}"`)}</h3><p>${p.short}</p>${bundleButton(p)}
    <div class="price"><span class="price-tag">${money(p.price)} ${p.draft?'<small class="example-price">forslag</small>':'<small>per stk.</small>'}</span>${qty(p)}</div></div>
   </article>`).join('');
   $('#moments').innerHTML=moments.map((m,i)=>{
@@ -106,6 +110,12 @@ function refresh(){
     plus.classList.toggle('start',!n);
     plus.disabled=n>=10||rules.closed;
   });
+  all('[data-act=bundle]').forEach(el=>{
+    const p=find(el.dataset.id),full=state.cart[p.id]===p.bundle.size;
+    el.disabled=full||rules.closed;
+    el.textContent=p.bundle.size+' for '+money(p.bundle.price)+(full?' ✓':'');
+    el.setAttribute('aria-label',(full?'I vogna · ':'Velg ')+p.bundle.size+' ciabatta for '+money(p.bundle.price));
+  });
   all('[data-count]').forEach(el=>el.textContent=t.units);
   $('#units').textContent=t.units===1?'1 vare':t.units+' varer';
   $('#amount').textContent=money(t.amount);
@@ -115,7 +125,7 @@ function refresh(){
   const eligible=items.filter(p=>p.pair);
   const names=eligible.map(p=>p.name.toLowerCase());
   const offer=eligible.length===1?'Gjelder '+names[0]+'.':'Gjelder '+new Intl.ListFormat('nb-NO',{type:'conjunction'}).format(names)+'.';
-  $('#deal').innerHTML=t.discount?`<b>Du sparer ${money(t.discount)}.</b> Rabatt på boller og cookies er trukket fra.`:`<b>Spar ${rules.discountPerPair} kr per par.</b> ${offer}`;
+  $('#deal').innerHTML=t.pairDiscount?`<b>Du sparer ${money(t.pairDiscount)}.</b> Rabatt på boller og cookies er trukket fra.`:`<b>Spar ${rules.discountPerPair} kr per par.</b> ${offer}`;
 }
 function fly(rect,p){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate)return;
@@ -139,7 +149,7 @@ function modify(id,delta,el){
   if(!p||n<0||n>10||rules.closed)return;
   const rect=el.getBoundingClientRect();
   if(n)state.cart[id]=n;else delete state.cart[id];
-  if(delta>0)historyOfAdds.push(id);else historyOfAdds.splice(historyOfAdds.lastIndexOf(id),1);
+  if(delta>0)historyOfAdds.push(...Array(delta).fill(id));else historyOfAdds.splice(historyOfAdds.lastIndexOf(id),1);
   state.requestId=crypto.randomUUID();
   const from=el.closest('[data-qty]');
   if(sheet.open&&screen==='cart'){
@@ -177,7 +187,7 @@ function detail(p,m){
      ${['Utside','Inni'].map((name,i)=>button('picture',name,'filter',`data-id="${p.id}" data-value="${i}" aria-pressed="${i===Number(!!m?.inside)}"`)).join('')}</div>`:'';
   panel('detail',p.name,`<div id="product-photo">${visual(p,m,true)}</div>${switcher}
     <div class="between"><strong>${money(p.price)} per stk.${p.draft?' · prisforslag':''}</strong><span class="tiny">Minst ${p.notice} t i forveien</span></div>
-    <p>${p.text}</p>
+    ${bundleButton(p)}<p>${p.text}</p>
     ${p.pair?`<p class="tiny">To for ${money(2*p.price-rules.discountPerPair)}. ${items.filter(i=>i.pair).length>1?'Du kan også blande varer som har parrabatt.':''}</p>`:''}
     ${p.ingredients&&p.allergens?`<h3>Ingredienser</h3><p>${p.ingredients}</p>
     <p><b>Allergener</b><br>${p.allergens}</p>`:'<p class="tip"><b>Prøveprodukt</b><br>Ingredienser og allergener må bekreftes før salg.</p>'}
@@ -195,7 +205,8 @@ function summary(editable=false){
  return t.items.map(p=>editable?`<div class="line">${visual(p)}
   <div class="descr"><strong>${p.name}</strong><span>${money(p.price*p.qty)} · ${money(p.price)}/stk.</span></div>${qty(p)}</div>`:
   `<div class="sum"><span>${p.qty} × ${p.name}</span><b>${money(p.price*p.qty)}</b></div>`).join('')+
-  (t.discount?`<div class="sum"><span>Rabatt på boller og cookies</span><b>−${money(t.discount)}</b></div>`:'')+
+  (t.bundleDiscount?`<div class="sum"><span>Rabatt på 10 ciabatta</span><b>−${money(t.bundleDiscount)}</b></div>`:'')+
+  (t.pairDiscount?`<div class="sum"><span>Rabatt på boller og cookies</span><b>−${money(t.pairDiscount)}</b></div>`:'')+
   `<div class="sum final"><span>Bakst i alt</span><b>${money(t.amount)}</b></div>`;
 }
 function cartView(){
@@ -351,6 +362,18 @@ document.addEventListener('click',e=>{
     case 'example':
       for(let i=0;i<3;i++)addRequest({...formState(),cart:{kanelbolle:2}});
       plan();break;
+    case 'bundle':{
+      const p=find(el.dataset.id),delta=p.bundle.size-(state.cart[p.id]||0);
+      if(delta>0)modify(p.id,delta,el);
+      break;
+    }
+    case 'flip':{
+      const p=find(el.dataset.id),inside=el.getAttribute('aria-pressed')!=='true';
+      el.closest('article').querySelector('.photo .visual').outerHTML=visual(p,inside?p.inside:null);
+      el.setAttribute('aria-pressed',String(inside));
+      el.textContent=inside?'Se utsiden':'Se innsiden';
+      announce(inside?p.inside.alt:p.alt);break;
+    }
     case 'picture':{
       const p=find(el.dataset.id);
       $('#product-photo').innerHTML=visual(p,value==='1'?p.inside:null);

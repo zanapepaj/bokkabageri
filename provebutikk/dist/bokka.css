@@ -347,3 +347,10 @@ legend{font-weight:700;font-size:1.1rem;margin:0 0 9px;padding:0}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
 }
+
+.bundle,.flip{font-size:.94rem;min-height:44px;padding:6px 14px;border-radius:28px}
+.bundle{background:#fae4b3;align-self:flex-start;white-space:nowrap}
+.bundle:disabled{opacity:1;background:#e3edd6}
+.flip{background:#fffdf5;position:absolute;top:10px;left:10px;box-shadow:0 2px 8px #32281618}
+.bundle:hover,.flip:hover{background:#f7d795}
+@media(max-width:700px){.flip{top:4px;left:5px;font-size:.875rem;min-height:34px;padding:4px 10px}.bundle{width:100%;font-size:.88rem}.product .copy{justify-content:flex-end}.catalog .product:has(.bundle) .copy{flex:0}.catalog .product:has(.bundle) .price{margin-top:0}}

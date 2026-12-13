@@ -10,7 +10,7 @@ const mixed={surdeigsbrod:1,kanelbolle:1,biscoff:1};
 const pending={requestId:'demo',mode:'flex',method:'pickup',cart:mixed,day:'',alternative:''};
 test('tom vogn kan ikke sendes',()=>assert.match(validate({...pending,cart:{}},now),/tom/));
 test('pris, parrabatt og lengste varsel',()=>{
-  assert.equal(total(mixed).amount,115);
+  assert.equal(total(mixed).amount,110);
   assert.equal(total(mixed).notice,72);
   assert.equal(total({kanelbolle:1,biscoff:1}).amount,60);
   assert.equal(total({biscoff:2}).amount,65);
@@ -115,7 +115,7 @@ test('de nye varene virker sammen i vogna, med lengste varsel og riktig rabatt',
  assert.equal(total(cart).units,5);
  assert.equal(total(cart).notice,72);
  assert.equal(total(cart).discount,5);
- assert.equal(total(cart).amount,215);
+ assert.equal(total(cart).amount,144);
  assert.equal(validate({...pending,cart},now),'');
  assert.match(validate({...pending,cart:{valnottbrod:5}},now),/plass/);
  assert.equal(total({sjokoladecookie:2}).amount,55);
@@ -187,4 +187,16 @@ test('alle kartlenkene bruker kartet i prøvebutikken',()=>{
    assert.ok(content.includes('href="levering.html"'));
    assert.ok(!content.includes('bokkabageri.no/levering.html'));
  }
+});
+
+test('brødpriser og ti ciabatta som faktisk kan bestilles',()=>{
+ assert.equal(total({bokkabrod:1}).amount,55);
+ assert.equal(total({surdeigsbrod:1}).amount,50);
+ assert.equal(total({valnottbrod:1}).amount,60);
+ for(let n=1;n<=10;n++)assert.equal(total({ciabatta:n}).amount,n===10?100:12*n);
+ assert.equal(validate({...pending,cart:{ciabatta:10}},now),'');
+ assert.equal(total({ciabatta:9}).bundleDiscount,0);
+ const t=total({ciabatta:10,biscoff:1,kanelbolle:1});
+ assert.deepEqual([t.amount,t.pairDiscount,t.bundleDiscount],[160,5,20]);
+ assert.equal(fee(rules.zones[1],total({ciabatta:10,surdeigsbrod:1}).amount),0);
 });

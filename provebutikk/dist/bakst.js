@@ -42,8 +42,10 @@ export function total(cart){
     if(i.pair)eligible+=i.qty;
     notice=Math.max(notice,i.notice);
   }
-  const discount=Math.floor(eligible/2)*rules.discountPerPair;
-  return {items,units,subtotal,discount,amount:subtotal-discount,notice};
+  const pairDiscount=Math.floor(eligible/2)*rules.discountPerPair;
+  const bundleDiscount=items.reduce((sum,p)=>sum+(p.bundle?Math.floor(p.qty/p.bundle.size)*(p.price*p.bundle.size-p.bundle.price):0),0);
+  const discount=pairDiscount+bundleDiscount;
+  return {items,units,subtotal,discount,pairDiscount,bundleDiscount,amount:subtotal-discount,notice};
 }
 export function capacity(product,day,settings=rules){
   return settings.specials[day]?.[product.group] ?? settings.batches[product.group]*product.batch;

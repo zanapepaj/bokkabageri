@@ -22,7 +22,7 @@ export const profile = 'https://www.instagram.com/bokkabageri/';
 export const products = [
   {
     id:'surdeigsbrod', field:'antall_klassisk_surdeigsbrod', name:'Surdeigsbrød', category:'brod', group:'brod', batch:6,
-    price:55, notice:72, enabled:true, pair:false, icon:'bokka-1.svg',
+    price:50, notice:72, enabled:true, pair:false, icon:'bokka-1.svg',
     short:'Sprø skorpe og saftig krumme.',
     text:'Et klassisk surdeigsbrød med god tid til å heve. Skjær deg en tykk skive mens skorpen fortsatt knaser.',
     ingredients:'Hvetemel, vann, surdeigsstarter og salt.',
@@ -50,14 +50,14 @@ export const products = [
   // Prisforslag og tidligere priser må sjekkes før salg.
   {
     id:'valnottbrod', field:'antall_valnottbrod', name:'Valnøttbrød', category:'brod', group:'rug', batch:4,
-    price:85, notice:72, enabled:true, pair:false, draft:true, icon:'valnott.svg',
+    price:60, notice:72, enabled:true, pair:false, icon:'valnott.svg',
     short:'100 % rug og ristede valnøtter.',
     text:'Et mørkt brød bakt med 100 % rugmel, ristede valnøtter og litt honning. Prøv en tynn skive med smør og ost.',
     photo:'valnottbrod.webp', cloth:'lyng', focus:'50% 50%', alt:'Melstrødd valnøttbrød av 100 % rug med to skiver foran'
   },
   {
-    id:'ciabatta', field:'antall_ciabatta', name:'Ciabatta', category:'brod', group:'ciabatta', batch:8,
-    price:35, notice:48, enabled:true, pair:false, draft:true, icon:'ciabatta.svg',
+    id:'ciabatta', field:'antall_ciabatta', name:'Ciabatta', category:'brod', group:'ciabatta', batch:10,
+    price:12, bundle:{size:10,price:100}, notice:48, enabled:true, pair:false, icon:'ciabatta.svg',
     short:'Tynn skorpe og store luftlommer.',
     text:'Del den på langs til en god lunsj, eller riv av biter og dypp dem i olivenolje.',
     photo:'ciabatta.webp', cloth:'himmel', focus:'50% 50%', alt:'Liten, melstrødd ciabatta med gyllen skorpe',
@@ -73,7 +73,7 @@ export const products = [
   // Tidligere oppføringer fra den opprinnelige menyen.
   {
     id:'bokkabrod', field:'antall_bokka_brod', name:'Bokkabrød med frø', category:'brod', group:'fro', batch:6,
-    price:50, notice:72, enabled:true, pair:false, icon:'bokka-1.svg',
+    price:55, notice:72, enabled:true, pair:false, icon:'bokka-1.svg',
     short:'Sprø frøskorpe og saftig kjerne.',
     text:'Husets surdeigsbrød med frø i deigen og et godt lag frø rundt hele skorpen.',
     photo:'bokkabrod.webp', cloth:'havre', focus:'50% 50%', alt:'Ovalt Bokkabrød med frø og en stor åpning i skorpen'
