@@ -28,3 +28,5 @@
 .map-small a{text-decoration:underline}
 @media(max-width:810px){.map-flex{grid-template-columns:1fr;gap:12px}.map-page #lev-map{height:clamp(320px,93vw,495px)}.map-info{display:contents}.map-info h2{display:none}.map-info .map-result{grid-row:1;margin:0;font-size:.96rem;padding:10px 13px}.map-page .intro{padding-bottom:18px}.map-tools{padding:8px 12px;gap:5px}.map-page button{font-size:.91rem}.map-tools .outline{padding:8px 12px;min-height:44px}.map-info .tiny{margin-top:7px}}
 @media(max-width:360px){.map-tools{justify-content:center}.map-page #lev-map{height:330px}}
+
+#streetSearch:not([hidden]){display:flex;gap:8px;margin:12px}#streetSearch input,#hits button{padding:12px;border:1px solid #cdc9bb;border-radius:14px;font:inherit;background:white;color:#193f31;min-width:0;flex:1}#hits button{display:block;width:100%;text-align:left;margin-bottom:5px;cursor:pointer}#hits button:hover{background:#def0df}

@@ -11,9 +11,9 @@ export const rules = {
   reserved: {},                               // f.eks. {'2026-12-19': {brod: 4}}
   specials: {},                               // dagsgrenser, f.eks. {'2026-12-20': {bolle: 0}}
   zones: [
-    { name: 'Grønn', distance: 'Inntil 500 m', fee: 0 },
-    { name: 'Gul', distance: '500 m–1 km', fee: 30, freeFrom: 150 },
-    { name: 'Rosa', distance: '1–1,5 km', fee: 50 }
+    { name: 'Grønn', distance: 'Gratis levering', fee: 0 },
+    { name: 'Gul', distance: 'Gratis fra 150 kr', fee: 30, freeFrom: 150 },
+    { name: 'Rosa', distance: 'Fast pris', fee: 50 }
   ]
 };
 
