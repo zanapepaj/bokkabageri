@@ -143,7 +143,6 @@ const moments = [
   {product:'kanelbolle', caption:'Snurrer med ceylonkanel', postUrl:null}
 ];
 
-for(const p of products) p.enabled=Boolean(p.enabled && !p.draft && p.ingredients && p.allergens && !p.allergens.includes('bekreftes'));
 
 
 const civil = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -296,7 +295,7 @@ function receive(d,sheet){
  const t=total(d.cart);
  if(t.amount!==d.amount)throw Error();
  const row=last+1;
- sheet.getRange(row,1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Venter','Godkjent','Avslått'],true).setAllowInvalid(false).build());
+ sheet.getRange(row,1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Venter','Allergener sendt','Godkjent','Avslått'],true).setAllowInvalid(false).build());
  sheet.getRange(row,8,1,4).setNumberFormat('@');
  sheet.getRange(row,1,1,14).setValues([['Venter','',d.day||'Neste bakst',d.alternative,
  t.items.map(i=>i.qty+' × '+i.name).join(', '),t.amount,d.method==='pickup'?'Henting':'Levering',

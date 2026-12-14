@@ -170,8 +170,8 @@ function detail(p,m){
     <div class="between"><strong>${money(p.price)} per stk.${p.draft?' · prisforslag':''}</strong><span class="tiny">Minst ${p.notice} t i forveien</span></div>
     ${bundleButton(p)}<p>${p.text}</p>
     ${p.pair?`<p class="tiny">To for ${money(2*p.price-rules.discountPerPair)}. ${items.filter(i=>i.pair).length>1?'Du kan også blande varer som har parrabatt.':''}</p>`:''}
-    ${p.ingredients&&p.allergens?`<h3>Ingredienser</h3><p>${p.ingredients}</p>
-    <p><b>Allergener</b><br>${p.allergens}</p>`:'<p class="tip"><b>Prøveprodukt</b><br>Ingredienser og allergener må bekreftes før salg.</p>'}
+    ${p.ingredients&&p.allergens&&!p.allergens.includes("bekreftes")?`<h3>Ingredienser</h3><p>${p.ingredients}</p>
+    <p><b>Allergener</b><br>${p.allergens}</p>`:'<p class="tip"><b>Allergener</b><br>Vi sender deg skriftlig informasjon om allergener på SMS før du tar stilling til kjøp.</p>'}
     <p class="tiny">Vi bruker blant annet hvete, rug, melk, egg og nøtter på samme kjøkken. Ta kontakt hvis du er usikker.</p>
     <div class="foot">${qty(p)}${button('cart','Se vogna','primary','id="toCart"')}</div>`);
   detailActions();
@@ -188,7 +188,7 @@ function summary(editable=false){
   `<div class="sum"><span>${p.qty} × ${p.name}</span><b>${money(p.price*p.qty)}</b></div>`).join('')+
   (t.bundleDiscount?`<div class="sum"><span>Rabatt på 10 ciabatta</span><b>−${money(t.bundleDiscount)}</b></div>`:'')+
   (t.pairDiscount?`<div class="sum"><span>Rabatt på boller og cookies</span><b>−${money(t.pairDiscount)}</b></div>`:'')+
-  `<div class="sum final"><span>Bakst i alt</span><b>${money(t.amount)}</b></div>`;
+  `<div class="sum final"><span>Anslått pris for baksten</span><b>${money(t.amount)}</b></div>`;
 }
 function cartView(){
   const t=total(state.cart);
@@ -278,7 +278,7 @@ function review(){
  <div class="soft"><b>${pickText()}</b><p>${dateText()}</p>
  <p>${esc(state.first)} · ${esc(state.mobile)}${state.email?'<br>'+esc(state.email):''}${state.method==='delivery'?'<br>'+esc(state.street):''}</p>
  ${button('dates','Endre dag eller hentemåte','textbtn')}</div>
- <p><b>Bestillingen er først bekreftet når du får svar fra oss.</b> Du betaler med Vipps når du får baksten.</p>
+ <p><b>Dette er en uforpliktende forespørsel.</b> Vi sender allergener, pris og tidspunkt på SMS. Du bestemmer etterpå om du vil bestille.</p>
  <div id="submitError" role="alert" class="bad" hidden></div>
  ${go('submit','Send forespørsel')}`,true);
 }
@@ -297,7 +297,7 @@ async function submit(){
      <h3>Vi har fått ønsket ditt</h3>
      <p>${summaryText} · ${money(entry.amount)} i bakst</p>
      <p class="tip">Dette er en forespørsel. Ingenting er reservert ennå.</p>
-     <p>Vi svarer på SMS og avtaler tidspunkt og endelig pris.</p>
+     <p>Du får allergeninformasjon, pris og tidspunkt på SMS før du velger om du vil bestille.</p>
      ${button('close','Tilbake til baksten','textbtn')}</div>`);
  }catch(error){
     result.textContent=error.message;

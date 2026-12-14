@@ -143,4 +143,3 @@ export const moments = [
   {product:'kanelbolle', caption:'Snurrer med ceylonkanel', postUrl:null}
 ];
 
-for(const p of products) p.enabled=Boolean(p.enabled && !p.draft && p.ingredients && p.allergens && !p.allergens.includes('bekreftes'));

@@ -12,7 +12,7 @@ const d={first:'=unsafe',requestId:crypto.randomUUID(),mobile:'00000000',email:'
 globalThis.fetch=async(_,opts)=>({ok:true,json:()=>ctx.receive(JSON.parse(opts.body.get('payload')),sheet)})
 await assert.rejects(sendRequest(d,55,""))
 await assert.rejects(sendRequest(d,1,url))
-await assert.rejects(sendRequest({...d,cart:{brioche:1}},75,url))
+await assert.rejects(sendRequest({...d,cart:{pistasjsnurr:1}},75,url))
 await assert.rejects(sendRequest({...d,method:'delivery'},55,url))
 assert.equal(rows.length,0)
 for(let i=0;i<2;i++)assert.equal((await sendRequest(d,55,url)).status,'pending')
