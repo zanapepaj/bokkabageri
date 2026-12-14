@@ -202,8 +202,8 @@ function cartView(){
 }
 function zones(){
  return `<div class="soft"><b>Levering i nabolaget</b>
-  ${rules.zones.map(z=>`<div class="sum"><span>${z.name} · ${z.distance}</span><b>${money(fee(z,total(state.cart).amount))}</b></div>`).join('')}
-  <p class="tiny">Gul sone er gratis fra ${rules.zones[1].freeFrom} kr. Bor du mer enn 1,5 km unna, kan du hente hos oss.</p>
+  ${rules.zones.map(z=>`<div class="sum"><span>${z.name} sone</span><b>${money(fee(z,total(state.cart).amount))}</b></div>`).join('')}
+  <p class="tiny">Gul sone er gratis fra ${rules.zones[1].freeFrom} kr. Bor du utenfor sonene, kan du hente hos oss.</p>
   <a href="levering.html" class="textbtn" target="_blank" rel="noreferrer">Se kartet i en ny fane</a></div>`;
 }
 function dates(){
@@ -306,7 +306,7 @@ async function submit(){
 }
 function info(act){
  if(act==='starters')panel('starters','Bokka-boblene',`<img src="assets/brand/bobler.png" alt="Rugbokka, Hvetebokka og Søtbokka, de tre surdeigsstarterne våre"><p>Rugbokka gir fylde til rugbrød, Hvetebokka får hvetedeigen til å vokse, og Søtbokka er med når vi lager kanelboller.</p>${go('close','Tilbake til baksten')}`);
- else panel('zones','Levering og henting',`<p>Hent gratis hos oss ved Bokkaskogen i Stavanger. Vi avtaler tidspunkt når vi bekrefter.</p>${zones()}<p>I helgene kan du også spørre om levering med Bokka-vogna. Vi måler i luftlinje og bekrefter pris og tid med deg.</p>${go('close','Tilbake til baksten')}`);
+ else panel('zones','Levering og henting',`<p>Hent gratis hos oss ved Bokkaskogen i Stavanger. Vi avtaler tidspunkt når vi bekrefter.</p>${zones()}<p>I helgene kan du også spørre om levering med Bokka-vogna. Se kartet for å finne din sone. Vi avtaler pris og tid med deg.</p>${go('close','Tilbake til baksten')}`);
 }
 function nav(open){
  $('#mobileNav').hidden=!open;$('.hamb').setAttribute('aria-expanded',open);

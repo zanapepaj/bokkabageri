@@ -6,14 +6,14 @@
  <meta name="theme-color" content="#fcf8ee">
  
  <meta name="referrer" content="strict-origin-when-cross-origin">
- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://unpkg.com; script-src 'self' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org; object-src 'none'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://unpkg.com; script-src 'self' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org; object-src 'none'; connect-src https://ws.geonorge.no https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
  <title>Levering og henting · Bokka Bageri</title>
  <link rel="icon" href="assets/brand/bokka-0.svg">
  <link rel="stylesheet" href="bokka.css">
  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
- <link rel="stylesheet" href="kart.css">
+ <link rel="stylesheet" href="kart.css?v=grense1">
  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
- <script type="module" src="kart.js"></script>
+ <script type="module" src="kart.js?v=grense1"></script>
 </head>
 <body class="map-page">
  <div class="notice"><div class="wrap"><span>Leveringsområder</span><a href="./">Se baksten</a></div></div>
@@ -24,25 +24,18 @@
   </div>
   <div class="map-flex">
    <div class="map-container">
-    <div id="lev-map" aria-label="Leveringskart for Bokka Bageri i Stavanger" role="region">
-     <svg viewBox="0 0 360 360" class="fallback-map" aria-label="Soneskisse med tre avstandsgrenser" role="img">
-      <circle cx="180" cy="180" r="150" fill="#f9e2e7" stroke="#af2f5b" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/>
-      <circle cx="180" cy="180" r="100" fill="#ffedc5" stroke="#955500" stroke-width="3.8" stroke-dasharray="12 8" stroke-linecap="round"/>
-      <circle cx="180" cy="180" r="50" fill="#d6ebd8" stroke="#106043" stroke-width="3.5"/>
-      <g text-anchor="middle" fill="#193f31" font-weight="700" font-size="15">
-       <text x="180" y="60">1,5 km</text><text x="180" y="110">1 km</text><text x="180" y="160">500 m</text><text x="180" y="189">Bokka</text>
-      </g>
-     </svg>
+    <form id="streetSearch" hidden><input required aria-label="Adresse i Stavanger" placeholder="Gate og husnummer i Stavanger" maxlength="120"><button class="outline">Søk</button></form><div id="hits" role="status"></div><div id="lev-map" aria-label="Leveringskart for Bokka Bageri i Stavanger" role="region">
+     <svg viewBox="0 0 360 360" class="fallback-map" role="img" aria-label="Skisse av leveringssonene"><polygon fill="#f9e2e7" stroke="#af2f5b" stroke-width="2" points="194,41 261,64 300,138 311,187 305,244 259,295 182,310 110,303 54,252 33,174 49,102 114,47"/><polygon fill="#ffedc5" stroke="#955500" stroke-width="2" points="180,76 226,93 255,136 280,187 266,224 231,260 162,262 127,242 94,222 86,185 88,123 133,85"/><polygon fill="#d6ebd8" stroke="#106043" stroke-width="2" points="180,120 210,128 230,152 240,180 229,190 209,189 202,189 184,194 174,180 156,180 145,156 150,128"/><text x="180" y="180" text-anchor="middle">Bokka</text></svg>
     </div>
     <div class="map-tools"><button id="locate" class="outline" disabled>Bruk min posisjon</button><button id="overview" class="textbtn" disabled>Vis alle soner</button></div>
    </div>
    <div class="map-info">
     <h2>Levering i helgene</h2>
-    <p class="map-result" role="status" aria-live="polite" id="answer">Avstanden måles i luftlinje fra bakeriet.</p>
+    <p class="map-result" role="status" aria-live="polite" id="answer">Søk etter en adresse eller trykk på kartet.</p>
     <div id="rates"></div>
-    <p class="tiny">Lenger enn 1,5 km unna? Du kan fortsatt hente selv. Vi avtaler tidspunkt og bekrefter eventuell leveringspris før vi baker.</p>
+    <p class="tiny">Utenfor sonene? Du kan fortsatt hente selv. Vi avtaler tidspunkt og bekrefter eventuell leveringspris før vi baker.</p>
    </div>
   </div>
-  <p class="map-small">Vi lagrer ikke posisjonen du velger. Kartutsnitt lastes fra <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>. Avstanden regnes ut i nettleseren.</p>
+  <p class="map-small">Vi lagrer ikke posisjonen du velger. Kartutsnitt lastes fra <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>. Sonen beregnes i nettleseren. Adressesøk sendes til Kartverket.</p>
  </main>
 </body></html>

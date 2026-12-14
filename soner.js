@@ -1,45 +1,26 @@
-// Kartet, soneoversikten og avstandsberegningen deler de samme grensene.
 export const origin=[58.95927700958366,5.7170834085190885];
+export const boundaries=[[[58.963768565458615,5.7170834085190885],[58.96316681107389,5.721440327306122],[58.961361683126746,5.724306106567383],[58.95927700958366,5.725797246093156],[58.958496008997464,5.724177360534669],[58.958584527593054,5.721344947814942],[58.95859559240153,5.720207691192628],[58.95819725705975,5.717654228210449],[58.95925947441257,5.71615219116211],[58.95929266817762,5.713534355163575],[58.96110721204811,5.712053775787354],[58.96316681107389,5.712726489732055]],[[58.96709231693581,5.7170963287353525],[58.96578696675985,5.723834037780763],[58.96253443860754,5.728039741516114],[58.958772628854206,5.73164463043213],[58.95598419914717,5.72962760925293],[58.95326194313532,5.724520683288574],[58.95317341087701,5.714521408081056],[58.954634164079984,5.7093286514282235],[58.95611698662695,5.70465087890625],[58.958883276175584,5.703449249267579],[58.963552269520044,5.70366382598877],[58.96640646114161,5.710186958312989]],[[58.96970286900373,5.7190704345703125],[58.96793302477771,5.7288551330566415],[58.96240167583846,5.734519958496095],[58.958772628854206,5.736064910888673],[58.95447923864287,5.735206604003906],[58.95067228068813,5.728511810302734],[58.94952125718959,5.717439651489259],[58.950096773739794,5.706968307495118],[58.95385952993503,5.698814392089845],[58.95970205531917,5.695724487304688],[58.96510108499433,5.698041915893555],[58.969216170900545,5.707569122314454]]];
 export const rings=[
- {radius:500,label:'500 m',color:'#106043',tint:'#50ad70',dash:null,width:3.5,bearing:45},
- {radius:1000,label:'1 km',color:'#955500',tint:'#fdba20',dash:'12 8',width:3.8,bearing:135},
- {radius:1500,label:'1,5 km',color:'#af2f5b',tint:'#f56f95',dash:'1 9',width:4.3,bearing:316}
+ {color:'#106043',tint:'#63c589',width:2.7,dash:null},
+ {color:'#955500',tint:'#ffcc49',width:2.7,dash:'10 5'},
+ {color:'#af2f5b',tint:'#ff87af',width:3,dash:'2 6'}
 ];
-const round=m=>Math.round(m/10)*10;
-export function zoneIndex(meters){
- if(!Number.isFinite(meters)||meters<0)return -1;
- return rings.findIndex(r=>round(meters)<=r.radius);
+function inside(poly,[y,x]){
+ let yes=false;
+ for(let j=poly.length-1,i=0;i<poly.length;j=i++){
+  const [a,b]=poly[j],[c,d]=poly[i];
+  if(Math.abs((c-a)*(x-b)-(d-b)*(y-a))<1e-14 && x>=Math.min(b,d)-1e-12 && x<=Math.max(b,d)+1e-12 && y>=Math.min(a,c)-1e-12 && y<=Math.max(a,c)+1e-12)return true;
+  if((a>y)!==(c>y)&&x<b+(y-a)*(d-b)/(c-a))yes=!yes;
+ }
+ return yes;
 }
-export function distanceLabel(meters){
- const m=round(meters);
- return m<1000?m+' m':String(m/1000).replace('.',',')+' km';
-}
-export function rim(base,meters,angle){
- const rad=Math.PI/180,lat=base[0]*rad,lng=base[1]*rad,d=meters/6371000,a=angle*rad;
- const endLat=Math.asin(Math.sin(lat)*Math.cos(d)+Math.cos(lat)*Math.sin(d)*Math.cos(a));
- const endLng=lng+Math.atan2(Math.sin(a)*Math.sin(d)*Math.cos(lat),Math.cos(d)-Math.sin(lat)*Math.sin(endLat));
- return [endLat/rad,endLng/rad];
-}
-export function drawZones(L,map,base=origin){
- const edges=rings.map(z=>Array.from({length:360},(_,i)=>rim(base,z.radius,i)));
- const common={interactive:false,bubblingMouseEvents:false,smoothFactor:0};
- // Fargene overlapper ikke. Gatenavnene forblir lesbare.
- rings.forEach((z,i)=>L.polygon(i?[edges[i],edges[i-1]]:[edges[0]],{
-    ...common,stroke:false,fillColor:z.tint,fillRule:'evenodd',fillOpacity:.115
- }).addTo(map));
- const layers=rings.map((z,i)=>{
-   const style={...common,radius:z.radius,fill:false,lineJoin:'round',lineCap:'round'};
-   const edge=L.circle(base,{...style,color:'#fffef8',weight:z.width+3.8,opacity:.96}).addTo(map);
-   const ink=L.circle(base,{...style,color:z.color,weight:z.width,dashArray:z.dash,opacity:1}).addTo(map);
-   L.tooltip({permanent:true,direction:'center',className:'bokka-boundary boundary-'+i,interactive:false})
-     .setLatLng(rim(base,z.radius,z.bearing)).setContent(z.label).addTo(map);
-   return {ink,edge};
- });
- return function highlight(index=-1){
-   layers.forEach(({ink,edge},i)=>{
-     const width=rings[i].width+(index===i?1.7:0);
-     ink.setStyle({weight:width,opacity:index<0||i===index?1:.72});
-     edge.setStyle({weight:width+3.8});
-   });
- };
+export function zoneIndex(point){return boundaries.findIndex(poly=>inside(poly,point))}
+export function drawZones(L,map){
+ const shapes=[];
+ for(const i of [2,1,0]){
+  const z=rings[i],coords=i?[boundaries[i],boundaries[i-1]]:boundaries[i];
+  shapes[i]=L.polygon(coords,{interactive:false,stroke:false,fillColor:z.tint,fillOpacity:.22,smoothFactor:0}).addTo(map);
+ }
+ boundaries.forEach((r,i)=>L.polyline([...r,r[0]],{interactive:false,color:rings[i].color,weight:rings[i].width,dashArray:rings[i].dash,smoothFactor:0}).addTo(map));
+ return active=>shapes.forEach((shape,i)=>shape.setStyle({fillOpacity:active===i?.42:.22}))
 }
