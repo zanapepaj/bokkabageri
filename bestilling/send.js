@@ -1,4 +1,4 @@
-const endpoint='';
+const endpoint='https://script.google.com/macros/s/AKfycbyMpwTmHE42LnHroMv0y5eMOnh-y4FwHSVkURXINQQz08wWNS5_bqFR28IPMQmtyOw/exec';
 export async function sendRequest(data,amount,url=endpoint){
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url))throw Error('Nettbestilling er ikke åpen ennå. Kontakt oss på Instagram.');
  try{

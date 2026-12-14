@@ -1,14 +1,7 @@
 # Bakeønsker med Google Sheets
 
-Kandidat, ikke publisert. Ingen nettbestillinger før send.js har riktig adresse. Ingen kundeopplysninger eller nøkler i Git.
+Koblet til Bokka Intake. Nettadressen i send.js er offentlig. Ingen kundeopplysninger eller private innstillinger i Git. Bakeplan er privat i bestillingsarket. Kontroller kapasitet og avtal dato, tidspunkt og eventuell leveringspris på SMS. Endre status manuelt til Godkjent eller Avslått. Ingen automatiske meldinger eller reservasjoner.
 
-Bruk et eget, privat regneark for fleksible ønsker hvis det gamle arket allerede har et tilknyttet skript. Ikke bytt ut eksisterende doPost eller koble til gamle utsendinger.
+Bygg med python3 build.py fra denne katalogen. Kjør node check.mjs og node --test ../provebutikk/tests/*.mjs. Testene bruker simulert lagring. dist er kandidaten for publisering. Behold øvrige sider og gamle ressurser.
 
-1. Start med et tomt, privat testark. Åpne Utvidelser → Apps Script. Lim inn hele Bokka.gs i et nytt, tomt prosjekt knyttet til arket. Kjør setup én gang som eier. Sjekk at Bakeplan bare er tilgjengelig for bakeriet.
-2. Distribuer som nettapp som kjører som eier. Offentlig POST må fungere uten innlogging. Ingen leserute. Legg kun nettappens offentlige /exec-adresse i send.js, aldri en redigeringslenke.
-3. Kjør python3 build.py og node check.mjs herfra. Test dist over HTTPS med fiktive data i testarket. Kontroller kvittering, én rad ved nytt forsøk, feil ved avbrudd, priser og manuell status. Kontroller at en anonym besøkende ikke kan lese arket.
-4. Gjenta med privat driftsark og egen distribusjon etter test. Sjekk meny, allergener og kapasitet før dist publiseres i roten. Behold øvrige sider og eksisterende ressurser. Fjern noindex ved lansering.
-
-Bakeplan viser ønsket og alternativ dato. Kontroller kapasitet manuelt før du avtaler dato, leveringspris og tidspunkt på SMS. Fyll inn avtalt dato og velg Godkjent eller Avslått. Ingen automatisk SMS, reservasjon eller varsling. Følg med på nye rader og slett personopplysninger når de ikke trengs lenger. Offentlig innsending kan motta spam.
-
-Bygg fra den fastlåste prøvebutikken. Ved menyendring må både frontend og Apps Script bygges og distribueres på nytt. Oppdater byggereglene ved endring i malene. Testene bruker en simulert lagring.
+Bokka.gs er en frittstående mal for et eget tomt ark. Ikke erstatt Bokka Intake med malen. I driftsprosjektet er koden avgrenset til flexibleBokka_, med book_() for eksisterende ark og rateOk_ for nye forespørsler. Behold eksisterende ruting. Oppdater begge sider ved menyendring. Oppdater byggereglene ved endring av malene i provebutikk.

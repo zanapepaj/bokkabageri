@@ -10,7 +10,7 @@ vm.runInNewContext(fs.readFileSync('Bokka.gs','utf8'),ctx)
 const url='https://script.google.com/macros/s/mock/exec'
 const d={first:'=unsafe',requestId:crypto.randomUUID(),mobile:'00000000',email:'',street:'',day:'',alternative:'',cart:{kanelbolle:2},method:'pickup',mode:'flex'}
 globalThis.fetch=async(_,opts)=>({ok:true,json:()=>ctx.receive(JSON.parse(opts.body.get('payload')),sheet)})
-await assert.rejects(sendRequest(d,55))
+await assert.rejects(sendRequest(d,55,""))
 await assert.rejects(sendRequest(d,1,url))
 await assert.rejects(sendRequest({...d,cart:{brioche:1}},75,url))
 await assert.rejects(sendRequest({...d,method:'delivery'},55,url))
